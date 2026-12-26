@@ -4,10 +4,14 @@ A fast, lightweight, safe **iPhone 18 Pro Max Launcher & Liquid Glass UI** exper
 
 > **Safety Guarantee:** Zero apps deleted · Zero photos, files, or personal data removed.
 
-## Download on Your Phone
-1. Open the [**Latest Release**](https://github.com/codenjugaad/iphone-18-promax-ui/releases/latest) on your phone browser.
-2. Tap **`iPhone18ProMaxUI.apk`** (73 KB) to download.
-3. Tap the downloaded file and allow **"Install from unknown apps"** if prompted.
+## Download on Your Phone (1-Tap)
+- **Direct APK Download:** [`iPhone18ProMaxUI.apk` (73 KB)](https://github.com/codenjugaad/iphone-18-promax-ui/raw/main/apk/iPhone18ProMaxUI.apk)
+- **Release Page:** [v1.0.0](https://github.com/codenjugaad/iphone-18-promax-ui/releases/latest)
+
+### How to Install
+1. Open the **Direct APK Download** link above in Chrome/browser on your Android phone.
+2. Tap the downloaded **`iPhone18ProMaxUI.apk`** file.
+3. If prompted, allow **"Install from unknown apps"** for your browser.
 4. Open **iPhone 18 Pro Max UI** and tap **Turn ON iPhone 18 Pro Max**.
 
 ## Features

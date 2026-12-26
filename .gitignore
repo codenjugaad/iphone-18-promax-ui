@@ -1,5 +1,7 @@
 build/
 *.jks
 *.keystore
+*.idsig
 *.apk
+!apk/iPhone18ProMaxUI.apk
 .DS_Store
