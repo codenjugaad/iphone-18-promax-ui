@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle titanium halo ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#33D4AF7A"
+        android:strokeWidth="1.8"
+        android:pathData="M54,18 A36,36 0 1,1 53.99,18 Z" />
+    <!-- Sleek iPhone 18 Pro Max outer bezel silhouette -->
+    <path
+        android:fillColor="#FF1B1B22"
+        android:strokeColor="#FFE2C8A0"
+        android:strokeWidth="2.4"
+        android:pathData="M40,26 L68,26 Q75,26 75,33 L75,75 Q75,82 68,82 L40,82 Q33,82 33,75 L33,33 Q33,26 40,26 Z" />
+    <!-- Inner obsidian screen -->
+    <path
+        android:fillColor="#FF09090D"
+        android:pathData="M41,29 L67,29 Q72,29 72,34 L72,74 Q72,79 67,79 L41,79 Q36,79 36,74 L36,34 Q36,29 41,29 Z" />
+    <!-- Dynamic Island pill -->
+    <path
+        android:fillColor="#FF000000"
+        android:strokeColor="#66FFFFFF"
+        android:strokeWidth="0.9"
+        android:pathData="M47,33 L61,33 Q63,33 63,35 Q63,37 61,37 L47,37 Q45,37 45,35 Q45,33 47,33 Z" />
+    <!-- Glowing titanium "18" accent arc -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF0A84FF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M45,56 C48,46 60,46 63,56 C66,64 56,69 54,69 C52,69 42,64 45,56 Z" />
+    <!-- Crisp power/glass dot -->
+    <path
+        android:fillColor="#FFE8D5B7"
+        android:pathData="M54,53 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <!-- Home bar -->
+    <path
+        android:fillColor="#CCFFFFFF"
+        android:pathData="M46,74 L62,74 Q63,74 63,75 Q63,76 62,76 L46,76 Q45,76 45,75 Q45,74 46,74 Z" />
+</vector>
