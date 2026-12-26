@@ -74,22 +74,33 @@ public class DynamicIslandService extends Service {
 
     private void startForegroundSafe() {
         try {
-            NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-            if (nm != null) {
-                NotificationChannel ch = new NotificationChannel(
-                        CHANNEL_ID, "Dynamic Island Pill", NotificationManager.IMPORTANCE_LOW);
-                nm.createNotificationChannel(ch);
-            }
             Intent openHub = new Intent(this, MainActivity.class);
             PendingIntent pi = PendingIntent.getActivity(this, 0, openHub,
                     PendingIntent.FLAG_IMMUTABLE);
-            Notification n = new Notification.Builder(this, CHANNEL_ID)
-                    .setContentTitle("Dynamic Island Active")
-                    .setContentText("Tap to open switch ON/OFF controls")
-                    .setSmallIcon(android.R.drawable.ic_menu_compass)
-                    .setContentIntent(pi)
-                    .setOngoing(true)
-                    .build();
+            Notification n;
+            if (Build.VERSION.SDK_INT >= 26) {
+                NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+                if (nm != null) {
+                    NotificationChannel ch = new NotificationChannel(
+                            CHANNEL_ID, "Dynamic Island Pill", NotificationManager.IMPORTANCE_LOW);
+                    nm.createNotificationChannel(ch);
+                }
+                n = new Notification.Builder(this, CHANNEL_ID)
+                        .setContentTitle("Dynamic Island Active")
+                        .setContentText("Tap to open switch ON/OFF controls")
+                        .setSmallIcon(android.R.drawable.ic_menu_compass)
+                        .setContentIntent(pi)
+                        .setOngoing(true)
+                        .build();
+            } else {
+                n = new Notification.Builder(this)
+                        .setContentTitle("Dynamic Island Active")
+                        .setContentText("Tap to open switch ON/OFF controls")
+                        .setSmallIcon(android.R.drawable.ic_menu_compass)
+                        .setContentIntent(pi)
+                        .setOngoing(true)
+                        .build();
+            }
             if (Build.VERSION.SDK_INT >= 34) {
                 startForeground(18, n, android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
             } else {

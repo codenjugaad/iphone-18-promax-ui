@@ -39,7 +39,7 @@ javac --release 8 -Xlint:-options \
 echo "[5/7] Building classes.dex with d8..."
 mapfile -t CLASS_FILES < <(find "$OBJ_DIR" -name "*.class")
 "$BUILD_TOOLS/d8" \
-  --min-api 26 \
+  --min-api 24 \
   --lib "$PLATFORM" \
   --output "$DEX_DIR" \
   "${CLASS_FILES[@]}"
@@ -65,13 +65,14 @@ fi
   --ks-pass pass:iphone18ui \
   --key-pass pass:iphone18ui \
   --ks-key-alias iphone18ui \
+  --min-sdk-version 21 \
   --v1-signing-enabled true \
   --v2-signing-enabled true \
   --v3-signing-enabled true \
   --out "$OUT_APK" \
   "$BUILD_DIR/aligned.apk"
 
-"$BUILD_TOOLS/apksigner" verify --print-certs "$OUT_APK"
+"$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$OUT_APK"
 echo ""
 echo "APK built successfully: $OUT_APK"
 ls -lh "$OUT_APK"

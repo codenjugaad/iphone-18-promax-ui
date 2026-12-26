@@ -119,7 +119,11 @@ public final class UiHelpers {
         try {
             Vibrator v = (Vibrator) ctx.getSystemService(Context.VIBRATOR_SERVICE);
             if (v != null && v.hasVibrator()) {
-                v.vibrate(VibrationEffect.createOneShot(14, 90));
+                if (Build.VERSION.SDK_INT >= 26) {
+                    v.vibrate(VibrationEffect.createOneShot(14, 90));
+                } else {
+                    v.vibrate(14);
+                }
             }
         } catch (Exception ignored) {}
     }

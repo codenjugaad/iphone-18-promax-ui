@@ -371,7 +371,11 @@ public class MainActivity extends Activity {
     private void startServiceSafe() {
         try {
             Intent svc = new Intent(this, DynamicIslandService.class);
-            startForegroundService(svc);
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                startForegroundService(svc);
+            } else {
+                startService(svc);
+            }
         } catch (Exception ignored) {}
     }
 
