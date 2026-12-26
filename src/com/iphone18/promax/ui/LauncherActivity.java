@@ -64,7 +64,6 @@ public class LauncherActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UiHelpers.enableEdgeToEdge(this, true);
 
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
@@ -236,6 +235,7 @@ public class LauncherActivity extends Activity {
         root.addView(ccTapZone, czLp);
 
         setContentView(root);
+        UiHelpers.enableEdgeToEdge(this, true);
 
         // Load real installed apps async for instant startup
         AppRepository.loadAppsAsync(this, new AppRepository.Callback() {

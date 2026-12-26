@@ -68,7 +68,6 @@ public class ClockActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UiHelpers.enableEdgeToEdge(this, true);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -202,6 +201,7 @@ public class ClockActivity extends Activity {
         root.addView(tCard, cardLp(14));
 
         setContentView(root);
+        UiHelpers.enableEdgeToEdge(this, true);
     }
 
     private LinearLayout makeCard() {

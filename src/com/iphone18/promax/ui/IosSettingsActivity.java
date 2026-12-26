@@ -20,7 +20,6 @@ public class IosSettingsActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UiHelpers.enableEdgeToEdge(this, true);
 
         ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(Color.BLACK);
@@ -137,6 +136,7 @@ public class IosSettingsActivity extends Activity {
 
         scroll.addView(root);
         setContentView(scroll);
+        UiHelpers.enableEdgeToEdge(this, true);
     }
 
     private interface ToggleCb { void onChange(boolean v); }

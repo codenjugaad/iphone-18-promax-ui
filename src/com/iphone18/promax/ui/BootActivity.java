@@ -13,8 +13,6 @@ public class BootActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().getDecorView().setBackgroundColor(Color.BLACK);
-        UiHelpers.enableEdgeToEdge(this, true);
 
         // Pre-warm app icons while the boot animation plays so Home Screen opens instantaneously!
         AppRepository.loadAppsAsync(this, new AppRepository.Callback() {
@@ -36,6 +34,7 @@ public class BootActivity extends Activity {
             }
         });
         setContentView(bootView);
+        UiHelpers.enableEdgeToEdge(this, true);
         bootView.start();
     }
 

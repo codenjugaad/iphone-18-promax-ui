@@ -37,8 +37,22 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UiHelpers.enableEdgeToEdge(this, false);
+        try {
+            buildMainUi();
+            UiHelpers.enableEdgeToEdge(this, false);
+        } catch (Throwable t) {
+            TextView err = new TextView(this);
+            err.setBackgroundColor(Color.BLACK);
+            err.setTextColor(Color.WHITE);
+            err.setPadding(48, 96, 48, 48);
+            err.setTextSize(14f);
+            err.setTextIsSelectable(true);
+            err.setText("Startup error:\n\n" + android.util.Log.getStackTraceString(t));
+            setContentView(err);
+        }
+    }
 
+    private void buildMainUi() {
         // Pre-warm app list in background so turning ON feels instantaneous
         AppRepository.loadAppsAsync(this, new AppRepository.Callback() {
             @Override public void onAppsLoaded(java.util.List<AppInfo> apps) {}
@@ -275,6 +289,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (masterSwitch == null) return;
         refreshStateUi();
         if (floatingSwitch != null) {
             updatingSwitch = true;
@@ -284,6 +299,7 @@ public class MainActivity extends Activity {
     }
 
     private void refreshStateUi() {
+        if (masterSwitch == null || statusPill == null) return;
         boolean on = AppPrefs.isUiEnabled(this);
         updatingSwitch = true;
         masterSwitch.setChecked(on);

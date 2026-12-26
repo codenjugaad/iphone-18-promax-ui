@@ -71,25 +71,32 @@ public final class AppRepository {
         Intent mainIntent = new Intent(Intent.ACTION_MAIN, null);
         mainIntent.addCategory(Intent.CATEGORY_LAUNCHER);
 
-        List<ResolveInfo> resolved = pm.queryIntentActivities(mainIntent, 0);
+        List<ResolveInfo> resolved;
+        try {
+            resolved = pm.queryIntentActivities(mainIntent, 0);
+        } catch (Throwable t) {
+            resolved = new ArrayList<>();
+        }
         List<AppInfo> realApps = new ArrayList<>();
         String selfPkg = ctx.getPackageName();
 
         for (ResolveInfo ri : resolved) {
-            if (ri.activityInfo == null) continue;
-            String pkg = ri.activityInfo.packageName;
-            if (selfPkg.equals(pkg)) continue;
-            String act = ri.activityInfo.name;
-            CharSequence cs = ri.loadLabel(pm);
-            String label = cs != null ? cs.toString() : pkg;
-            Bitmap bmp;
             try {
-                Drawable raw = ri.loadIcon(pm);
-                bmp = UiHelpers.drawableToSquircle(raw, iconSize);
-            } catch (Exception e) {
-                bmp = ThemeEngine.createIosSettingsIcon(iconSize);
-            }
-            realApps.add(new AppInfo(label, pkg, act, categorize(pkg, label), AppInfo.TYPE_REAL_APP, bmp));
+                if (ri.activityInfo == null) continue;
+                String pkg = ri.activityInfo.packageName;
+                if (selfPkg.equals(pkg)) continue;
+                String act = ri.activityInfo.name;
+                CharSequence cs = ri.loadLabel(pm);
+                String label = cs != null ? cs.toString() : pkg;
+                Bitmap bmp;
+                try {
+                    Drawable raw = ri.loadIcon(pm);
+                    bmp = UiHelpers.drawableToSquircle(raw, iconSize);
+                } catch (Throwable e) {
+                    bmp = ThemeEngine.createIosSettingsIcon(iconSize);
+                }
+                realApps.add(new AppInfo(label, pkg, act, categorize(pkg, label), AppInfo.TYPE_REAL_APP, bmp));
+            } catch (Throwable ignored) {}
         }
 
         Collections.sort(realApps, new Comparator<AppInfo>() {

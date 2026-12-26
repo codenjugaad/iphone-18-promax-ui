@@ -24,7 +24,6 @@ public class CalculatorActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UiHelpers.enableEdgeToEdge(this, true);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -129,6 +128,7 @@ public class CalculatorActivity extends Activity {
         root.addView(homeBar, hlp);
 
         setContentView(root);
+        UiHelpers.enableEdgeToEdge(this, true);
     }
 
     private void onKey(String k) {
